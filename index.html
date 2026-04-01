@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Fun Page</title>
+<style>
+body {
+  text-align: center;
+  font-family: Arial;
+  background: #ff4d4d;
+  overflow: hidden;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yes {
+  background: white;
+}
+
+#no {
+  background: black;
+  color: white;
+}
+
+#message {
+  font-size: 40px;
+  margin-top: 20px;
+  display: none;
+  color: white;
+}
+
+/* قلوب */
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+  animation: float 3s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-500px);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Do you love me? 😏</h1>
+
+<button id="yes">Ah</button>
+<button id="no">La</button>
+
+<div id="message">Yaaay! 💖</div>
+
+<script>
+let yes = document.getElementById("yes");
+let no = document.getElementById("no");
+let message = document.getElementById("message");
+
+// تكبير Ah
+no.addEventListener("click", () => {
+  let size = parseInt(window.getComputedStyle(yes).fontSize);
+  yes.style.fontSize = (size + 5) + "px";
+});
+
+// ملي تكليك Ah
+yes.addEventListener("click", () => {
+  message.style.display = "block";
+
+  // قلوب
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 3000);
+  }, 200);
+});
+</script>
+
+</body>
+</html>
